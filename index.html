@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lume Estar | Achadinhos da Shopee</title>
+<meta name="description" content="Curadoria de achadinhos da Shopee para casa, beleza, moda e tecnologia. Encontre o produto e vá direto para a Shopee.">
+<meta property="og:title" content="Lume Estar | Achadinhos da Shopee">
+<meta property="og:description" content="Curadoria de achadinhos para casa, beleza, moda e tecnologia.">
+<meta property="og:image" content="avatar.jpg">
+<link rel="icon" href="avatar.jpg">
+<meta name="theme-color" content="#FFF3E4">
+<style>
+@font-face{font-family:"Playfair";src:url(PlayfairDisplay-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:"Playfair";src:url(PlayfairDisplay-BoldItalic.ttf);font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Poppins";src:url(Poppins-Light.ttf);font-weight:300;font-display:swap}
+@font-face{font-family:"Poppins";src:url(Poppins-Bold.ttf);font-weight:700;font-display:swap}
+:root{
+  --creme:#FFF3E4; --creme2:#FCE6CF; --pessego:#F4C7A5; --laranja:#D9692B; --laranja2:#B9541C;
+  --marrom:#4A2C1A; --suave:#8A6A55; --luz:#FFC565; --branco:#FFFBF6; --linha:#EBD2B8;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Poppins",system-ui,sans-serif;font-weight:300;color:var(--marrom);
+  background:radial-gradient(900px 420px at 50% -80px,#FFE2BC 0,transparent 70%),var(--creme);
+  min-height:100vh;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{text-align:center;padding:34px 0 8px}
+.avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid var(--branco);
+  box-shadow:0 0 0 2px var(--luz),0 10px 34px rgba(255,170,70,.45)}
+h1{font-family:"Playfair",serif;font-weight:400;font-size:2.1rem;margin-top:14px;letter-spacing:.3px}
+h1 em{font-weight:700;color:var(--laranja)}
+.slogan{max-width:440px;margin:6px auto 0;color:var(--suave);font-size:.95rem}
+.redes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 6px}
+.redes a{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;text-decoration:none;
+  font-weight:700;font-size:.88rem;color:var(--marrom);background:var(--branco);border:1.5px solid var(--linha);
+  transition:transform .15s,border-color .15s}
+.redes a:hover{transform:translateY(-2px);border-color:var(--laranja)}
+.redes a.destaque{background:var(--laranja);color:#fff;border-color:var(--laranja)}
+.busca{position:relative;max-width:520px;margin:22px auto 14px}
+.busca input{width:100%;padding:14px 18px 14px 46px;border-radius:999px;border:1.5px solid var(--linha);
+  background:var(--branco);font:inherit;font-weight:300;font-size:1rem;color:var(--marrom);outline:none}
+.busca input:focus{border-color:var(--laranja);box-shadow:0 0 0 4px rgba(217,105,43,.14)}
+.busca svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--suave)}
+.abas{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;justify-content:center;flex-wrap:wrap}
+.abas::-webkit-scrollbar{display:none}
+.aba{border:1.5px solid var(--linha);background:transparent;color:var(--marrom);font:inherit;font-weight:700;font-size:.82rem;
+  padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.aba[aria-pressed=true]{background:var(--marrom);color:var(--creme);border-color:var(--marrom)}
+.aba small{opacity:.6;font-weight:300;margin-left:4px}
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:8px 0 30px}
+@media(min-width:720px){.grade{grid-template-columns:repeat(4,1fr);gap:18px}}
+.card{display:flex;flex-direction:column;background:var(--branco);border:1.5px solid var(--linha);border-radius:20px;
+  overflow:hidden;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(150,80,20,.16)}
+.foto{aspect-ratio:1/1;background:var(--creme2);overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding:12px 13px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.topo{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.cat{font-size:.68rem;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--laranja)}
+.cod{font-size:.66rem;letter-spacing:1px;color:var(--suave);opacity:.8;font-variant-numeric:tabular-nums}
+.card.achado{border-color:var(--laranja);box-shadow:0 0 0 4px rgba(255,197,101,.45),0 16px 34px rgba(150,80,20,.18)}
+.aviso{display:none;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:2px auto 12px;padding:11px 16px;
+  max-width:520px;border-radius:14px;background:var(--creme2);border:1.5px solid var(--luz);font-size:.88rem;text-align:center}
+.aviso button{border:0;background:var(--marrom);color:var(--creme);font:inherit;font-weight:700;font-size:.78rem;padding:7px 14px;border-radius:999px;cursor:pointer}
+.nome{font-size:.9rem;line-height:1.35;font-weight:300;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.65em}
+.preco{font-family:"Playfair",serif;font-size:1.3rem;margin-top:auto}
+.preco small{font-family:"Poppins";font-size:.75rem;color:var(--suave);margin-right:3px}
+.preco .de{display:block;font-family:"Poppins";font-size:.72rem;color:var(--suave);font-weight:300}
+.preco .off{font-family:"Poppins";font-size:.7rem;font-weight:700;color:#fff;background:var(--laranja);padding:2px 7px;border-radius:999px;vertical-align:middle;margin-left:4px}
+.ver{margin-top:4px;text-align:center;background:var(--laranja);color:#fff;font-weight:700;font-size:.84rem;padding:10px;border-radius:12px}
+.card:hover .ver{background:var(--laranja2)}
+.vazio{text-align:center;color:var(--suave);padding:50px 10px;display:none}
+footer{border-top:1px solid var(--linha);padding:22px 0 40px;text-align:center;color:var(--suave);font-size:.78rem}
+footer p{max-width:560px;margin:0 auto 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="avatar" src="avatar.jpg" alt="Lume Estar">
+    <h1>Lume <em>Estar</em></h1>
+    <p class="slogan" id="slogan"></p>
+    <nav class="redes" id="redes"></nav>
+  </header>
+
+  <div class="busca">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar por nome ou código (ex.: fone, 003)" autocomplete="off" aria-label="Buscar por nome ou código do produto">
+  </div>
+  <div class="aviso" id="aviso" role="status"><span id="avisoTxt"></span><button id="avisoX" type="button">Ver todos</button></div>
+  <div class="abas" id="abas" role="group" aria-label="Categorias"></div>
+
+  <main>
+    <div class="grade" id="grade"></div>
+    <p class="vazio" id="vazio">Nenhum produto encontrado. Tente outra palavra ou volte para "Todos".</p>
+  </main>
+
+  <footer>
+    <p>Os links levam para a Shopee. Somos afiliados: se você comprar, podemos receber uma pequena comissão, sem custo nenhum a mais para você.</p>
+    <p>Preços e estoque mudam rápido e são os mostrados na Shopee no momento da compra.</p>
+  </footer>
+</div>
+<script src="produtos.js"></script>
+<script>
+(function(){
+  var D = window.LUME || {config:{links:{}},produtos:[]};
+  var P = D.produtos, L = D.config.links || {};
+  document.getElementById('slogan').textContent = D.config.slogan || '';
+
+  // botões de redes (só aparecem os que têm link)
+  var redes = [
+    ['whatsapp_canal','Canal no WhatsApp',true],
+    ['whatsapp_grupo','Grupo de ofertas',false],
+    ['instagram','Instagram',false],
+    ['tiktok','TikTok',false]
+  ];
+  var nav = document.getElementById('redes');
+  redes.forEach(function(r){
+    if(!L[r[0]]) return;
+    var a = document.createElement('a');
+    a.href = L[r[0]]; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = r[1]; if(r[2]) a.className = 'destaque';
+    nav.appendChild(a);
+  });
+
+  var cats = ['Todos'];
+  P.forEach(function(p){ if(cats.indexOf(p.categoria) < 0) cats.push(p.categoria); });
+  var atual = 'Todos', termo = '';
+  var abas = document.getElementById('abas'), grade = document.getElementById('grade'),
+      vazio = document.getElementById('vazio'), q = document.getElementById('q');
+
+  function slug(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  function num(s){ return parseFloat(String(s).replace(/\./g,'').replace(',','.')); }
+  // com preço original: mostra "De R$ X" riscado, o preço atual e o % de desconto
+  function precoHtml(p){
+    var atualP = '<small>R$</small>' + esc(p.preco), o = num(p.preco_original), a = num(p.preco);
+    if(!(o > a && a > 0)) return atualP;
+    var pct = Math.round((1 - a / o) * 100);
+    return '<s class="de">R$ ' + esc(p.preco_original) + '</s> ' + atualP + ' <b class="off">-' + pct + '%</b>';
+  }
+  function desenharAbas(){
+    abas.innerHTML = '';
+    cats.forEach(function(c){
+      var n = c === 'Todos' ? P.length : P.filter(function(p){return p.categoria===c;}).length;
+      var b = document.createElement('button');
+      b.className = 'aba'; b.setAttribute('aria-pressed', c === atual);
+      b.innerHTML = esc(c) + '<small>' + n + '</small>';
+      b.onclick = function(){ atual = c; location.hash = c === 'Todos' ? '' : slug(c); desenhar(); };
+      abas.appendChild(b);
+    });
+  }
+  // código do produto: aceita "3", "003", "#003", "cod 003", "código 3", "lm-003"
+  function acharCodigo(txt){
+    var m = slug(txt.trim()).match(/^(?:cod(?:igo)?\.?\s*)?(?:lm)?[-\s]*#?\s*0*(\d{1,4})$/);
+    if(!m) return null;
+    var n = parseInt(m[1], 10);
+    return P.filter(function(p){ return parseInt(p.id, 10) === n; })[0] || null;
+  }
+  var aviso = document.getElementById('aviso'), avisoTxt = document.getElementById('avisoTxt');
+  document.getElementById('avisoX').onclick = function(){ termo = ''; q.value = ''; atual = 'Todos'; history.replaceState(null,'',location.pathname); desenhar(); };
+
+  function desenhar(){
+    desenharAbas();
+    var t = slug(termo.trim());
+    var porCodigo = t ? acharCodigo(termo) : null;
+    var lista = porCodigo ? [porCodigo] : P.filter(function(p){
+      return (atual === 'Todos' || p.categoria === atual) && (!t || slug(p.nome + ' ' + p.categoria).indexOf(t) >= 0);
+    });
+    if(porCodigo){ avisoTxt.textContent = 'Código ' + porCodigo.id + ' encontrado'; aviso.style.display = 'flex'; }
+    else aviso.style.display = 'none';
+    grade.innerHTML = lista.map(function(p){
+      return '<a class="card' + (porCodigo ? ' achado' : '') + '" href="' + esc(p.link) + '" target="_blank" rel="sponsored noopener noreferrer">' +
+        '<div class="foto"><img loading="lazy" src="' + esc(p.imagem) + '" alt="' + esc(p.nome) + '"></div>' +
+        '<div class="info"><div class="topo"><span class="cat">' + esc(p.categoria) + '</span><span class="cod">CÓD. ' + esc(p.id) + '</span></div>' +
+        '<span class="nome">' + esc(p.nome) + '</span>' +
+        '<span class="preco">' + precoHtml(p) + '</span>' +
+        '<span class="ver">Ver na Shopee</span></div></a>';
+    }).join('');
+    vazio.style.display = lista.length ? 'none' : 'block';
+    // código achado: leva o produto para a tela (no celular ele ficaria abaixo das abas)
+    if(porCodigo){ var el = grade.firstChild; if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'}); }
+  }
+  q.addEventListener('input', function(){ termo = q.value; desenhar(); });
+
+  // abrir direto numa categoria: lume.../#beleza  e busca: ?q=fone
+  var h = slug(decodeURIComponent(location.hash.replace('#','')));
+  cats.forEach(function(c){ if(slug(c) === h) atual = c; });
+  // links diretos: ?cod=003 (cai no produto) e ?q=fone (busca)
+  var sp = new URLSearchParams(location.search);
+  var qs = sp.get('cod') || sp.get('q');
+  if(qs){ termo = qs; q.value = qs; }
+  desenhar();
+})();
+</script>
+</body>
+</html>
